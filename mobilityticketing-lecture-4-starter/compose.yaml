@@ -4,9 +4,9 @@ services:
     environment:
       POSTGRES_DB: mobility
       POSTGRES_USER: mobility
-      POSTGRES_PASSWORD: mobility
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your local .env file}"
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - ./database/postgres/init:/docker-entrypoint-initdb.d:ro
     healthcheck:

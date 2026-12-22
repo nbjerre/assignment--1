@@ -16,12 +16,14 @@ The supplied trigger is intentionally incomplete. The lab is successful when the
 
 ## Start the database
 
+Set `POSTGRES_PASSWORD` to a unique local password in your shell or in an untracked `.env` file next to `compose.yaml` before running Compose. For an existing database, change the role password with `\password mobility` in psql first. Updating the environment alone only affects new databases.
+
 ```bash
 docker compose up -d
 docker compose ps
 ```
 
-The database is available at `localhost:5432` with database `mobility`, user `mobility`, and password `mobility`.
+Connect to `127.0.0.1:5432` with database and user `mobility` and your local `POSTGRES_PASSWORD`.
 
 The initialisation scripts load the relational and ticketing data. They run when the PostgreSQL container is created. To start again from the seeded state:
 

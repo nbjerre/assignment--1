@@ -12,11 +12,13 @@ Requirements:
 
 Start PostgreSQL:
 
+Set `POSTGRES_PASSWORD` to a unique local password in your shell or in an untracked `.env` file next to `compose.yaml` before running Compose. For an existing database, change the role password with `\password mobility` in psql first. Updating the environment alone only affects new databases.
+
 ```bash
 docker compose up -d
 ```
 
-The database is available at `localhost:5432` with database `mobility`, user `mobility`, and password `mobility`.
+Connect to `127.0.0.1:5432` with database and user `mobility` and your local `POSTGRES_PASSWORD`.
 
 To stop it:
 
